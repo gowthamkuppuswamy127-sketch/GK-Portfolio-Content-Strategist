@@ -56,46 +56,71 @@ export function Header() {
   );
 }
 
-export function Lab({ mini = false }: { mini?: boolean }) {
-  const [selected, select] = useState(0),
-    [run, replay] = useState(0);
+export function EditingDesk() {
+  const [run, replay] = useState(0);
+  return (
+    <div className="desk">
+      <div key={run}>
+        <div className="sheet">
+          <small>01 &nbsp; / &nbsp; The headline</small>Company beats quarterly
+          earnings expectations.
+        </div>
+        <svg
+          aria-hidden="true"
+          className="curl"
+          viewBox="0 0 150 185"
+          fill="none"
+          stroke="#e75c37"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="4"
+        >
+          <path d="M94 5 C-60 183 140 113 68 76 C9 46 22 141 126 163 L99 141 M126 163 L93 173" />
+        </svg>
+        <div className="sheet hooknote">
+          <small>02 &nbsp; / &nbsp; My hook &nbsp; ✳</small>They beat
+          expectations. So why did the stock <u>fall?</u>
+          <small>Original content concept</small>
+        </div>
+      </div>
+      <button
+        onClick={() => replay((n) => n + 1)}
+        id="replay"
+        aria-label="Replay transformation"
+      >
+        <RotateCcw size={14} /> Replay
+      </button>
+    </div>
+  );
+}
+export function Lab() {
+  const [selected, select] = useState(0);
   const [, headline, hook, reason] = copy.angles[selected];
   const reduce = useReducedMotion();
   return (
-    <div className={"lab " + (mini ? "mini" : "full")}>
+    <div className="lab full">
       <div className="labTop flex items-center justify-between">
         <span className="label flex items-center gap-3">
           <AudioLines color="var(--accent)" size={25} /> The Angle Lab <b>/</b>{" "}
           00{selected + 1}
         </span>
-        {mini && (
-          <button
-            aria-label="Replay transformation"
-            title="Replay"
-            onClick={() => replay(run + 1)}
-          >
-            <RotateCcw size={17} />
-          </button>
-        )}
       </div>
-      {!mini && (
-        <div className="tabs">
-          {copy.angles.map(([name], i) => (
-            <button
-              aria-pressed={i === selected}
-              key={name}
-              onClick={() => select(i)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="tabs">
+        {copy.angles.map(([name], i) => (
+          <button
+            aria-pressed={i === selected}
+            key={name}
+            onClick={() => select(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <div aria-live="polite">
-        <div key={run + "-" + selected}>
+        <div key={selected}>
           <div className="ordinary">
             <div className="label">The ordinary headline</div>
-            {mini ? "Company beats quarterly earnings expectations." : headline}
+            {headline}
           </div>
           <div className="transitionLine label">
             <ArrowDown size={18} />
@@ -111,31 +136,14 @@ export function Lab({ mini = false }: { mini?: boolean }) {
             className="hook"
           >
             <div className="label">The hook</div>
-            <h3>
-              {mini ? (
-                <>
-                  They beat expectations.
-                  <br />
-                  So why did the stock <span>fall?</span>
-                </>
-              ) : (
-                hook
-              )}
-            </h3>
+            <h3>{hook}</h3>
           </motion.div>
         </div>
       </div>
-      {mini ? (
-        <p>
-          An unexpected contradiction creates curiosity and gives the audience a
-          reason to explore the story.
-        </p>
-      ) : (
-        <details>
-          <summary>Why this angle works</summary>
-          <p>{reason}</p>
-        </details>
-      )}
+      <details>
+        <summary>Why this angle works</summary>
+        <p>{reason}</p>
+      </details>
       <div className="label credit">Original content concept</div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { copy } from "@/data/copy";
 import { aosNote, email, links, profiles, projects } from "@/data/projects";
-import { Framework, Header, Lab } from "@/components/Interactive";
+import { Framework, Header, Lab, EditingDesk } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
 
@@ -11,20 +11,19 @@ function Milestones() {
       className="wrap stats"
       aria-label="Trust My Stocks audience milestones"
     >
+      <div className="folio">
+        <span>01 / Audience milestones</span>
+        <span>Trust My Stocks ↓</span>
+      </div>
       <div className="numbers">
         {[
           ["190K", "TMS audience when I joined"],
           ["250K", "Approximately 3–4 months later"],
           ["333K", "Eventual account audience"],
-        ].map(([number, caption], i) => (
+        ].map(([number, caption]) => (
           <div key={number}>
             <strong>{number}</strong>
             {caption}
-            {i !== 2 && (
-              <svg aria-hidden viewBox="0 0 100 40">
-                <path d="M2 32 Q44 0 95 16 M78 3 L96 16 L76 24" />
-              </svg>
-            )}
           </div>
         ))}
       </div>
@@ -56,8 +55,32 @@ function CaseStudy() {
             />
           ) : (
             <>
-              <em>TMS</em>
-              <small>Carousel archive / Placeholder</small>
+              <svg aria-hidden="true" viewBox="0 0 380 240" width="90%">
+                <circle cx="190" cy="120" r="116" fill="var(--accent)" />
+                {Array.from({ length: 32 }, (_, j) => (
+                  <ellipse
+                    key={j}
+                    cx="190"
+                    cy="120"
+                    rx={183 - j * 1.7}
+                    ry={10 + j * 2.52}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                ))}
+                <circle
+                  cx="190"
+                  cy="120"
+                  r="60"
+                  fill="var(--paper)"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+                <circle cx="190" cy="120" r="40" />
+                <circle cx="206" cy="102" r="10" fill="white" />
+              </svg>
+              <small>Editorial illustration · TMS</small>
             </>
           )}
         </div>
@@ -161,11 +184,10 @@ export default function Home() {
       <main>
         <section className="wrap hero">
           <div className="lead">
-            <div className="label">
-              Content Strategy · Creative Direction · Audience Growth
-            </div>
+            <div className="label">Content strategist / Bengaluru, India</div>
             <h1>
-              The story is there.<em>I find the angle.</em>
+              The story <br />
+              is there.<em>I find the angle.</em>
             </h1>
             <p>{copy.hero}</p>
             <div className="actions flex items-center">
@@ -177,7 +199,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Lab mini />
+          <EditingDesk />
         </section>
         <Milestones />
         <CaseStudy />
