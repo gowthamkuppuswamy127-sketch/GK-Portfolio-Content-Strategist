@@ -5,6 +5,8 @@ import { Framework, Header, Lab, EditingDesk } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
 
+const heroCover = "/images/nvidia-cover.png";
+
 function Milestones() {
   return (
     <section
@@ -199,7 +201,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <EditingDesk />
+          <EditingDesk cover={heroCover} />
         </section>
         <Milestones />
         <CaseStudy />

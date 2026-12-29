@@ -1123,3 +1123,35 @@ h2 em {
     animation-delay: 0.4s;
   }
 }
+
+/* Keep controls outside the portrait artwork, including the printed swipe cue. */
+.desk:has(.withCover) {
+  margin-bottom: 56px;
+}
+.withCover {
+  outline: 3px solid var(--accent);
+}
+.withCover .slideControls {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 5px 12px #1e1e1e1a;
+}
+.artwork {
+  padding: 0;
+  background: var(--ink);
+}
+.artwork:before {
+  z-index: 1;
+  pointer-events: none;
+}
+.artwork img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: contain;
+}

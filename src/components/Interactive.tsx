@@ -12,6 +12,7 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 import { links } from "@/data/projects";
 import { copy } from "@/data/copy";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Header() {
@@ -64,7 +65,7 @@ export function Header() {
   );
 }
 
-const slides = [
+const earningsSlides = [
   <>
     They beat expectations. So why did the stock <u>fall?</u>
   </>,
@@ -74,17 +75,41 @@ const slides = [
   <>So check the outlook before you stop at the headline.</>,
 ];
 
-function NewsCarousel() {
+type CoverProps = { cover?: string };
+
+function NewsCarousel({ cover }: CoverProps) {
+  const slides = cover
+    ? [
+        <Image
+          key="cover"
+          src={cover}
+          alt="BullTheory cover showing Jensen Huang and a falling Nvidia stock chart. The headline reports a loss of over $100 billion in his wealth."
+          width={1080}
+          height={1350}
+          sizes="(max-width: 900px) 60vw, 340px"
+          preload
+          draggable={false}
+        />,
+        <>How can a stock drop change one person’s wealth?</>,
+        <>A founder’s net worth can include shares in the company.</>,
+        <>When the share price falls, those shares are worth less.</>,
+        <>That’s a drop in estimated wealth, even if no shares were sold.</>,
+      ]
+    : earningsSlides;
   const [slide, setSlide] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const move = (step: number) =>
     setSlide((i) => (i + step + slides.length) % slides.length);
   return (
     <div
-      className="sheet hooknote"
+      className={
+        "sheet hooknote" +
+        (cover ? " withCover" : "") +
+        (cover && slide === 0 ? " artwork" : "")
+      }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Earnings explained"
+      aria-label={cover ? "Nvidia and founder wealth" : "Earnings explained"}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
@@ -106,7 +131,9 @@ function NewsCarousel() {
           move(dx < 0 ? 1 : -1);
       }}
     >
-      <small>02 &nbsp; / &nbsp; My carousel &nbsp; ✳</small>
+      {(!cover || slide !== 0) && (
+        <small>02 &nbsp; / &nbsp; My carousel &nbsp; ✳</small>
+      )}
       <div aria-live="polite" aria-atomic="true">
         <div className="slideCopy" key={slide}>
           <span className="sr-only">
@@ -116,7 +143,7 @@ function NewsCarousel() {
         </div>
       </div>
       <div>
-        <small>Original content concept</small>
+        {(!cover || slide !== 0) && <small>Original content concept</small>}
         <div className="slideControls">
           <button aria-label="Previous slide" onClick={() => move(-1)}>
             <ArrowLeft size={20} />
@@ -132,14 +159,16 @@ function NewsCarousel() {
     </div>
   );
 }
-export function EditingDesk() {
+export function EditingDesk({ cover }: CoverProps) {
   const [run, replay] = useState(0);
   return (
     <div className="desk">
       <div key={run}>
         <div className="sheet">
-          <small>01 &nbsp; / &nbsp; The headline</small>Company beats quarterly
-          earnings expectations.
+          <small>01 &nbsp; / &nbsp; The headline</small>
+          {cover
+            ? "Nvidia shares fall from their October high."
+            : "Company beats quarterly earnings expectations."}
         </div>
         <svg
           aria-hidden="true"
@@ -153,7 +182,7 @@ export function EditingDesk() {
         >
           <path d="M94 5 C-60 183 140 113 68 76 C9 46 22 141 126 163 L99 141 M126 163 L93 173" />
         </svg>
-        <NewsCarousel />
+        <NewsCarousel cover={cover} />
       </div>
       <button
         onClick={() => replay((n) => n + 1)}
