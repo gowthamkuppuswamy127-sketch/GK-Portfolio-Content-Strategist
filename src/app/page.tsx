@@ -187,7 +187,7 @@ export default function Home() {
             <div className="label">Content strategist / Bengaluru, India</div>
             <h1>
               The story <br />
-              is there.<em>I find the angle.</em>
+              is there.<em>I make it swipe-worthy.</em>
             </h1>
             <p>{copy.hero}</p>
             <div className="actions flex items-center">

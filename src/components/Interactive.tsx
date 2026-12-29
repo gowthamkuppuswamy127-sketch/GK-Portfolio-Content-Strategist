@@ -1,6 +1,14 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, ArrowDown, RotateCcw, AudioLines } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowLeft,
+  ArrowRight,
+  ArrowDown,
+  RotateCcw,
+  AudioLines,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { links } from "@/data/projects";
 import { copy } from "@/data/copy";
@@ -56,6 +64,74 @@ export function Header() {
   );
 }
 
+const slides = [
+  <>
+    They beat expectations. So why did the stock <u>fall?</u>
+  </>,
+  <>Earnings tell us how the last quarter went.</>,
+  <>Investors also want to know what comes next.</>,
+  <>A weaker forecast can outweigh a strong quarter.</>,
+  <>So check the outlook before you stop at the headline.</>,
+];
+
+function NewsCarousel() {
+  const [slide, setSlide] = useState(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const move = (step: number) =>
+    setSlide((i) => (i + step + slides.length) % slides.length);
+  return (
+    <div
+      className="sheet hooknote"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Earnings explained"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          move(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        start.current =
+          e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+      }}
+      onTouchEnd={(e) => {
+        const t = e.changedTouches[0],
+          origin = start.current;
+        start.current = null;
+        if (!origin) return;
+        const dx = t.clientX - origin.x;
+        if (Math.abs(dx) > Math.max(32, Math.abs(t.clientY - origin.y)))
+          move(dx < 0 ? 1 : -1);
+      }}
+    >
+      <small>02 &nbsp; / &nbsp; My carousel &nbsp; ✳</small>
+      <div aria-live="polite" aria-atomic="true">
+        <div className="slideCopy" key={slide}>
+          <span className="sr-only">
+            Slide {slide + 1} of {slides.length}.{" "}
+          </span>
+          {slides[slide]}
+        </div>
+      </div>
+      <div>
+        <small>Original content concept</small>
+        <div className="slideControls">
+          <button aria-label="Previous slide" onClick={() => move(-1)}>
+            <ArrowLeft size={20} />
+          </button>
+          <span>
+            {slide + 1} / {slides.length}
+          </span>
+          <button aria-label="Next slide" onClick={() => move(1)}>
+            <ArrowRight size={20} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 export function EditingDesk() {
   const [run, replay] = useState(0);
   return (
@@ -77,11 +153,7 @@ export function EditingDesk() {
         >
           <path d="M94 5 C-60 183 140 113 68 76 C9 46 22 141 126 163 L99 141 M126 163 L93 173" />
         </svg>
-        <div className="sheet hooknote">
-          <small>02 &nbsp; / &nbsp; My hook &nbsp; ✳</small>They beat
-          expectations. So why did the stock <u>fall?</u>
-          <small>Original content concept</small>
-        </div>
+        <NewsCarousel />
       </div>
       <button
         onClick={() => replay((n) => n + 1)}

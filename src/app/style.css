@@ -848,7 +848,7 @@ h1 {
   letter-spacing: -0.075em;
 }
 h1 em {
-  font-size: 0.99em;
+  font-size: 0.68em;
   margin-top: 5px;
 }
 .lead p {
@@ -864,23 +864,23 @@ h1 em {
 }
 .desk {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 0.88;
   container-type: inline-size;
   margin-bottom: 12px;
 }
 .sheet {
   position: absolute;
-  top: 7%;
-  right: 13%;
-  width: 72%;
-  padding: 6cqw;
+  top: 5%;
+  right: 19%;
+  width: 76%;
+  padding: 4.5cqw;
   background: white;
   box-shadow:
     1px 12px 28px #1e1e1e20,
     0 2px 3px #1e1e1e12;
   transform: rotate(-6deg);
   font:
-    normal 6.4cqw/1.04 Georgia,
+    normal 6cqw/1.04 Georgia,
     serif;
   letter-spacing: -0.035em;
 }
@@ -914,15 +914,48 @@ h1 em {
   margin-bottom: 4cqw;
 }
 .hooknote {
-  top: 47%;
+  top: 34%;
+  width: 58%;
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5cqw 4cqw 2cqw;
   right: 4%;
   transform: rotate(5deg);
-  font: 770 6.1cqw/1.06 var(--sans);
+  font: 770 5.3cqw/1.06 var(--sans);
   letter-spacing: -0.05em;
   background: var(--accent);
 }
-.hooknote small:last-child {
-  margin: 4cqw 0 0;
+.hooknote small {
+  margin: 0;
+  font-size: max(9px, 2cqw);
+  letter-spacing: 0.06em;
+}
+.slideControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2cqw -2cqw 0;
+  border-top: 1px solid #1e1e1e55;
+  font: 600 max(12px, 2.5cqw) monospace;
+  letter-spacing: 0;
+}
+.slideControls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.slideControls button:hover {
+  background: #ffffff40;
+}
+.hooknote {
+  touch-action: pan-y pinch-zoom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slideCopy {
+    animation: enter 0.25s both;
+  }
 }
 .hooknote u {
   text-decoration: none;
@@ -941,9 +974,9 @@ h1 em {
 }
 .curl {
   position: absolute;
-  width: 24%;
-  top: 34%;
-  left: 0;
+  width: 28%;
+  top: 30%;
+  left: 6%;
 }
 #replay {
   display: flex;
@@ -952,7 +985,7 @@ h1 em {
   position: absolute;
   bottom: 5%;
   left: 5%;
-  font: 600 13px M;
+  font: 600 13px var(--sans);
 }
 .stats {
   border-top: 4px double;
@@ -1051,15 +1084,16 @@ h2 em {
     margin: auto;
     width: min(100%, 520px);
   }
-  .sheet {
-    right: 17%;
-    width: 76%;
-    font-size: 7cqw;
+  .desk {
+    aspect-ratio: 0.79;
   }
   .hooknote {
-    right: 3%;
-    font-size: 6.6cqw;
-    top: 49%;
+    width: 66%;
+    font-size: 6cqw;
+  }
+  .curl {
+    width: 24%;
+    left: 2%;
   }
   #replay {
     left: -2%;
