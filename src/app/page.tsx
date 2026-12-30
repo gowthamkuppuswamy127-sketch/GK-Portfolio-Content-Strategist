@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { copy } from "@/data/copy";
 import { aosNote, email, links, profiles, projects } from "@/data/projects";
-import { Framework, Header, EditingDesk } from "@/components/Interactive";
+import { Header, EditingDesk } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
 import { Growth } from "@/components/Growth";
@@ -150,31 +150,41 @@ export default function Home() {
         <Growth />
         <ResearchDesk />
         <section className="wrap blockSection" id="gallery">
-          <div className="label">04 / Published at Trust My Stocks</div>
-          <h2>
-            From market news<em>to the first swipe.</em>
-          </h2>
-          <p>{copy.story}</p>
-          <Gallery items={projects.filter((item) => item.href)} />
+          <div className="label">04 / Beyond Meat · Trust My Stocks</div>
+          <div className="post-results">
+            <div>
+              <h2>
+                One carousel.<em>720,052 views.</em>
+              </h2>
+              <p>
+                I researched, wrote, designed and published this carousel for
+                Trust My Stocks. It reached <strong>454,645 accounts</strong>{" "}
+                and generated <strong>18,323 interactions</strong>.
+              </p>
+              <p>
+                The biggest jump in views came after the first day. By the end
+                of the period shown, Instagram credited the post with{" "}
+                <strong>231 new follows</strong>.
+              </p>
+            </div>
+            <a
+              className="scrap"
+              href={projects[0].slides[1].src}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Image
+                {...projects[0].slides[1]}
+                alt="Beyond Meat Instagram insights showing views rising sharply between days one and three"
+                width={1280}
+                height={683}
+                unoptimized
+              />
+              <small>Open full Instagram insights ↗</small>
+            </a>
+          </div>
         </section>
-        <section className="wrap blockSection">
-          <div className="label">05 / Making the Beyond Meat carousel</div>
-          <h2>
-            Between the headline<em>and the swipe.</em>
-          </h2>
-          <p>
-            Open each step to see how I turned a falling stock price into a
-            $10,000 question.
-          </p>
-          <Framework />
-        </section>
-        <section className="wrap blockSection">
-          <div className="label">06 / Beyond finance</div>
-          <h2>
-            Different industries.<em>Same curiosity.</em>
-          </h2>
-          <Gallery items={projects.filter((item) => !item.href)} />
-        </section>
+        <Gallery />
         <section className="sand">
           <div className="wrap blockSection split">
             <div>

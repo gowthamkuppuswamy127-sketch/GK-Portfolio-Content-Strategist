@@ -1674,3 +1674,149 @@ dialog article img {
     margin-top: 8px;
   }
 }
+.post-results {
+  display: grid;
+  grid-template-columns: 39% 56%;
+  gap: 5%;
+  align-items: center;
+}
+.post-results .scrap {
+  width: 100%;
+  padding: 26px 12px 6px;
+  rotate: 1.5deg;
+}
+.post-results strong {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .post-results {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .post-results p {
+    max-width: none;
+  }
+}
+.deck {
+  display: grid;
+  grid-template-columns: 39% 56%;
+  gap: 5%;
+  align-items: center;
+  border-top: 4px double;
+}
+.deck-list {
+  margin-top: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.deck-list button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  text-align: left;
+  font-weight: 700;
+}
+.deck-list small {
+  font: 12px monospace;
+  color: var(--olive);
+  white-space: nowrap;
+}
+.deck-list small + small {
+  margin-left: auto;
+}
+.deck-list [data-active="true"] {
+  color: #b43e1b;
+}
+.fan {
+  position: relative;
+  aspect-ratio: 1.48;
+  container-type: inline-size;
+  background: radial-gradient(#d8d1c7 1px, transparent 1px) center/17px 17px;
+}
+.fan button {
+  position: absolute;
+  top: 14%;
+  width: 41%;
+  padding: 1%;
+  background: white;
+  box-shadow: 0 9px 24px #25190c38;
+  transition: transform 0.25s;
+  transform-origin: center bottom;
+}
+.fan button:nth-child(1) {
+  left: 7%;
+  rotate: -15deg;
+  top: 19%;
+}
+.fan button:nth-child(2) {
+  left: 22%;
+  rotate: -5deg;
+}
+.fan button:nth-child(3) {
+  right: 22%;
+  rotate: 5deg;
+}
+.fan button:nth-child(4) {
+  right: 7%;
+  rotate: 15deg;
+  top: 19%;
+}
+.fan button[data-active="true"] {
+  transform: translateY(-8%) scale(1.04);
+  z-index: 2;
+  outline: 3px solid var(--accent);
+}
+.fan img,
+.reader img {
+  width: 100%;
+  height: auto;
+}
+.reader {
+  width: min(94vw, 60dvh, 560px);
+  border-radius: 10px;
+}
+.reader::backdrop {
+  background: #151210dc;
+}
+.reader img {
+  touch-action: pan-y pinch-zoom;
+}
+.reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 10px;
+}
+.reader-bar b {
+  padding-left: 6px;
+}
+.reader-bar button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.reader-bar button:hover {
+  color: var(--accent);
+}
+@media (max-width: 850px) {
+  .deck {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .fan {
+    width: min(100%, 490px);
+    margin: auto;
+  }
+  .deck-list button {
+    gap: 7px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader[open] {
+    animation: setPaper 0.28s ease-out;
+  }
+}
