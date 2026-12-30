@@ -59,11 +59,7 @@ nav,
 .brand i {
   width: 31px;
   height: 31px;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    var(--accent) 0 13deg,
-    transparent 13deg 30deg
-  );
+  background: url("./icon.svg") center / contain no-repeat;
 }
 nav {
   gap: 44px;
