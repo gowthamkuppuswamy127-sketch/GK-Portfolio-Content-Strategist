@@ -1810,10 +1810,6 @@ dialog article img {
     animation: setPaper 0.28s ease-out;
   }
 }
-.dark {
-  background: #000 radial-gradient(#ffffff16 0.85px, transparent 1px)
-    center/18px 18px;
-}
 #contact {
   display: grid;
   grid-template-columns: 1fr 46%;
