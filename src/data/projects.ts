@@ -2,7 +2,9 @@
 export const email: string =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL || "gowthamkuppuswamy127@gmail.com";
 export const phone = "+91 80736 49779";
-export const profiles: Record<string, string> = {};
+export const profiles = {
+  LinkedIn: "https://www.linkedin.com/in/gowtham-kuppuswamy-8a0039289/",
+};
 export const aosNote = "";
 export const site =
   process.env.NEXT_PUBLIC_SITE_URL ||

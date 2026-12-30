@@ -145,12 +145,23 @@ function Contact() {
             </svg>
             Chat on WhatsApp
           </a>
-        </address>
-        {Object.entries(profiles).map(([name, url]) => (
-          <a className="mr-5" key={url} href={url}>
-            {name} ↗
+          <a
+            className="inline-flex min-h-12 items-center gap-3 font-bold"
+            href={profiles.LinkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="2" fill="#0A66C2" />
+              <circle cx="5.3" cy="5.3" r="2" fill="white" />
+              <path
+                fill="white"
+                d="M3.5 9H7v11.5H3.5ZM9.3 9h3.4v1.6h.05C13.25 9.6 14.4 8.7 16.2 8.7c3.7 0 4.4 2.4 4.4 5.5v6.3H17v-5.6c0-1.35 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.7H9.3Z"
+              />
+            </svg>
+            LinkedIn
           </a>
-        ))}
+        </address>
       </section>
       <footer className="wrap flex flex-wrap gap-6 justify-between">
         <div>
