@@ -1,5 +1,7 @@
 // Add verified links here. Leave unset fields empty.
-export const email: string = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const email: string =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "gowthamkuppuswamy127@gmail.com";
+export const phone = "+91 80736 49779";
 export const profiles: Record<string, string> = {};
 export const aosNote = "";
 export const site =

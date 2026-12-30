@@ -1,6 +1,13 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { copy } from "@/data/copy";
-import { aosNote, email, links, profiles, projects } from "@/data/projects";
+import {
+  aosNote,
+  email,
+  phone,
+  links,
+  profiles,
+  projects,
+} from "@/data/projects";
 import { Header, EditingDesk } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
@@ -85,16 +92,60 @@ function Contact() {
           Let’s make something<em>swipe-worthy.</em>
         </h2>
         <p>{copy.contact}</p>
-        {email ? (
-          <a href={"mailto:" + email} className="action">
-            Let’s talk <ArrowUpRight />
+        <address className="flex flex-wrap gap-x-10 gap-y-2 not-italic">
+          <a
+            className="inline-flex min-h-12 items-center gap-3 font-bold"
+            href={"mailto:" + email}
+          >
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              className="shrink-0"
+              viewBox="0 0 24 24"
+            >
+              <path fill="#4285F4" d="M0 7l5 4v10H2a2 2 0 0 1-2-2Z" />
+              <path fill="#34A853" d="M24 7l-5 4v10h3a2 2 0 0 0 2-2Z" />
+              <path fill="#EA4335" d="M5 4l7 5.25L19 4v6.25l-7 5.25-7-5.25Z" />
+              <path
+                fill="#C5221F"
+                d="M0 6a3 3 0 0 1 4.8-2.15L5 4v6.25L0 6.5Z"
+              />
+              <path
+                fill="#FBBC04"
+                d="M24 6a3 3 0 0 0-4.8-2.15L19 4v6.25l5-3.75Z"
+              />
+            </svg>
+            <span className="wrap-anywhere">{email}</span>
           </a>
-        ) : (
-          <details>
-            <summary>Let’s talk</summary>
-            <p>Contact details coming soon.</p>
-          </details>
-        )}
+          <a
+            className="inline-flex min-h-12 items-center gap-3 font-bold"
+            href={"tel:" + phone.replaceAll(" ", "")}
+          >
+            <Phone className="text-[var(--accent)]" aria-hidden="true" />
+            {phone}
+          </a>
+          <a
+            className="inline-flex min-h-12 items-center gap-3 font-bold"
+            href={"https://wa.me/" + phone.replace(/\D/g, "")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+              <path
+                fill="#25D366"
+                stroke="white"
+                strokeWidth="1.6"
+                d="M1.3 22.7 2.9 17A10.5 10.5 0 1 1 7 21.1Z"
+              />
+              <path
+                fill="white"
+                d="M8 6.2c-.5 0-1.9 1.2-1.9 3 0 2.8 4.8 8.5 9 8.5 1.8 0 3.2-1.2 3.2-2.9 0-.3-.2-.5-.5-.6l-2.6-1.3q-.5-.2-.8.2l-1.1 1.4q-.25.25-.65.05a9 9 0 0 1-3.7-3.3q-.2-.3.1-.6l.9-1.1q.25-.4.05-.8L9 6.6q-.1-.4-1-.4Z"
+              />
+            </svg>
+            Chat on WhatsApp
+          </a>
+        </address>
         {Object.entries(profiles).map(([name, url]) => (
           <a className="mr-5" key={url} href={url}>
             {name} ↗
