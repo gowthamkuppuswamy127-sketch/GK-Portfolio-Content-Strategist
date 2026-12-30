@@ -472,8 +472,7 @@ details[open] > summary:not(.action):after,
   padding: 4px 9px;
 }
 .art1,
-.art4,
-.portrait {
+.art4 {
   background: #cb4526;
 }
 .art2,
@@ -481,12 +480,10 @@ details[open] > summary:not(.action):after,
   background: var(--olive);
 }
 .art1:before,
-.art3:before,
-.portrait:before {
+.art3:before {
   transform: rotate(160deg);
 }
-.feature,
-.portrait {
+.feature {
   height: 460px;
 }
 .gallery button:hover em {
@@ -662,8 +659,7 @@ footer small {
     display: flex;
     flex-direction: column;
   }
-  .feature,
-  .portrait {
+  .feature {
     height: 320px;
   }
   .steps span {
@@ -1050,13 +1046,19 @@ h2 em {
   font-size: 10px;
 }
 .portrait {
-  overflow: visible;
-  border-radius: 0;
+  position: relative;
+  margin: auto;
+  width: min(92%, 400px);
+  padding: 12px;
+  background: white;
+  box-shadow:
+    1px 12px 28px #1e1e1e20,
+    0 2px 3px #1e1e1e12;
   transform: rotate(-3deg);
 }
-.portrait:before {
-  inset: 0;
-  transform: none;
+.portrait img {
+  width: 100%;
+  height: auto;
 }
 .portrait:after {
   height: 42px;

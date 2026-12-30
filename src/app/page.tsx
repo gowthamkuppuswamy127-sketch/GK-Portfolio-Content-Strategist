@@ -263,9 +263,15 @@ export default function Home() {
           </div>
         </section>
         <section className="wrap blockSection split" id="about">
-          <div className="art portrait">
-            <em>GK</em>
-          </div>
+          <figure className="portrait">
+            <Image
+              src="/images/gowtham.webp"
+              alt="Gowtham K., content strategist"
+              width={2160}
+              height={2880}
+              sizes="(max-width: 640px) 85vw, (max-width: 960px) 42vw, 380px"
+            />
+          </figure>
           <div>
             <h2>The person behind the posts.</h2>
             <p>{copy.bio}</p>
