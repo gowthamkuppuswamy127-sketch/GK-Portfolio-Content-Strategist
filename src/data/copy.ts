@@ -3,7 +3,7 @@ export const copy = {
   intro:
     "Finding the stories behind market moves and packaging them for a large finance-focused audience.",
   story:
-    "At Trust My Stocks, I worked on researching financial developments, finding compelling story angles, scripting content, and supporting daily editorial execution.\n\nMy focus was turning earnings, market movements, stock crashes, and important financial news into accessible, engaging content designed for a social-first audience.",
+    "I led content at Trust My Stocks. For the two posts featured here, I handled everything from researching the story and writing the copy to designing the visuals and publishing on Instagram.",
   thinking:
     "A product launch, an earnings report, a startup announcement. The information is everywhere.\n\nThe interesting part is finding the question, contradiction, or human story that makes someone care.",
   work: "A selection of the content I've worked on, alongside original concepts exploring business, finance, and technology.",
@@ -37,27 +37,27 @@ export const copy = {
   steps: [
     [
       "Research",
-      "Identify relevant stories, market developments, emerging conversations, and audience interests.",
-    ],
-    [
-      "Angle",
-      "Find the most compelling question, contradiction, or narrative within the story.",
+      "I started with Beyond Meat’s share price in 2021 and compared it with the price at publication.",
     ],
     [
       "Hook",
-      "Create an opening that earns attention without misrepresenting the story.",
+      "If you’d invested $10,000 in Beyond Meat in 2021, how much would you have left?",
     ],
     [
-      "Packaging",
-      "Develop the right narrative, format, visual structure, and creative execution.",
+      "Script",
+      "I gave readers a starting amount, a year and a payoff. The hypothetical investment was worth just $41 when the post went live.",
     ],
     [
-      "Distribution",
-      "Publish content with consideration for timing, platform context, and audience behavior.",
+      "Design",
+      "I paired the burger packaging with a falling chart and highlighted the dollar amounts so readers could spot the contrast immediately.",
     ],
     [
-      "Analysis",
-      "Review performance, identify what resonates, and use the lessons to inform future work.",
+      "Publish",
+      "I published the carousel on Trust My Stocks with a swipe prompt below the cover headline.",
+    ],
+    [
+      "Review",
+      "The post reached 454,645 accounts and generated 231 follows. I look at both to understand how many readers chose to stick around.",
     ],
   ],
 };

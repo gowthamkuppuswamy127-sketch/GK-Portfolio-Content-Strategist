@@ -1,15 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import {
-  Menu,
-  X,
-  ArrowLeft,
-  ArrowRight,
-  ArrowDown,
-  RotateCcw,
-  AudioLines,
-} from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { Menu, X, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { links } from "@/data/projects";
 import { copy } from "@/data/copy";
 import Image from "next/image";
@@ -191,61 +182,6 @@ export function EditingDesk({ cover }: CoverProps) {
       >
         <RotateCcw size={14} /> Replay
       </button>
-    </div>
-  );
-}
-export function Lab() {
-  const [selected, select] = useState(0);
-  const [, headline, hook, reason] = copy.angles[selected];
-  const reduce = useReducedMotion();
-  return (
-    <div className="lab full">
-      <div className="labTop flex items-center justify-between">
-        <span className="label flex items-center gap-3">
-          <AudioLines color="var(--accent)" size={25} /> The Angle Lab <b>/</b>{" "}
-          00{selected + 1}
-        </span>
-      </div>
-      <div className="tabs">
-        {copy.angles.map(([name], i) => (
-          <button
-            aria-pressed={i === selected}
-            key={name}
-            onClick={() => select(i)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        <div key={selected}>
-          <div className="ordinary">
-            <div className="label">The ordinary headline</div>
-            {headline}
-          </div>
-          <div className="transitionLine label">
-            <ArrowDown size={18} />
-            Find the story people care about
-          </div>
-          <motion.div
-            initial={{ opacity: 0.8 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: reduce ? 0 : 0.35,
-              delay: reduce ? 0 : 0.15,
-            }}
-            className="hook"
-          >
-            <div className="label">The hook</div>
-            <h3>{hook}</h3>
-          </motion.div>
-        </div>
-      </div>
-      <details>
-        <summary>Why this angle works</summary>
-        <p>{reason}</p>
-      </details>
-      <div className="label credit">Original content concept</div>
     </div>
   );
 }

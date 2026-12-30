@@ -13,7 +13,7 @@ export const links = [
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
-export const study = "#case-study";
+export const study = "#work";
 export type Project = {
   title: string;
   category: string;
@@ -23,39 +23,55 @@ export type Project = {
   href?: string;
   slides: { src: string; alt: string }[];
 };
-// Replace archive categories with published titles and populate slides from public/images.
+function snapshot(name: string, alt: string) {
+  return { src: "/images/tms/" + name + ".webp", alt };
+}
+
+export const milestones = [
+  { count: 274, note: "Where I joined", width: 589, height: 1280 },
+  { count: 290, note: "10K to go…", width: 1280, height: 921 },
+  { count: 300, note: "We hit 300K!", width: 604, height: 1280 },
+  { count: 320, note: "46K since I joined", width: 576, height: 1280 },
+].map((item) => ({ ...item, src: "/images/tms/" + item.count + "k.jpg" }));
+export const dashboard = "/images/tms/account.webp";
+const production = "Research, writing, design and publishing by me";
 export const projects: Project[] = [
-  ...[
-    [
-      "Earnings reports",
-      "Finance",
-      "What did investors expect, and where did the numbers surprise them?",
-    ],
-    [
-      "Market moves",
-      "Markets",
-      "Which piece of news changed the way people valued the business?",
-    ],
-    [
-      "Stock crashes",
-      "Equities",
-      "What changed between yesterday’s close and today’s sell-off?",
-    ],
-    [
-      "Financial news",
-      "Business",
-      "Who feels the impact of a change in policy first?",
-    ],
-  ].map(([title, category, angle]) => ({
-    title,
-    category,
-    angle,
-    description:
-      "Trust My Stocks archive slot. The question illustrates my approach to this topic. Original published material is pending.",
-    role: "Head of Content",
+  {
+    title: "Beyond Meat",
+    category: "Carousel",
     href: study,
-    slides: [],
-  })),
+    description:
+      "I turned a share price decline into a question readers could put a dollar figure on. What would be left of $10,000 invested in Beyond Meat in 2021? At the time of the post, the answer was $41.",
+    role: production,
+    angle:
+      "The carousel recorded 720,052 views, 18,323 interactions and 231 follows.",
+    slides: [
+      snapshot(
+        "cover",
+        "Beyond Meat investment carousel cover from the post preview",
+      ),
+      snapshot(
+        "beyond",
+        "Post dashboard showing 720,052 views, 454,645 reach, 18,323 interactions and 231 follows",
+      ),
+    ],
+  },
+  {
+    title: "Oil reserves",
+    category: "Market news",
+    href: study,
+    description:
+      "I led with the estimated dollar value of the oil reserves to give readers a sense of the scale of the story.",
+    role: production,
+    angle:
+      "The post recorded 1,208,794 views and 38,867 interactions, including 14K shares.",
+    slides: [
+      snapshot(
+        "post",
+        "Instagram insights for the oil reserves post with 1,208,794 views and 38,867 interactions",
+      ),
+    ],
+  },
   {
     title: "The accidental developer",
     category: "AI & Tech",

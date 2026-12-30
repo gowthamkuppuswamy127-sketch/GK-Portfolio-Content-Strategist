@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useId } from "react";
 import { ArrowUpRight, X, ArrowLeft, ArrowRight } from "lucide-react";
-import { projects, Project } from "@/data/projects";
+import { Project } from "@/data/projects";
 
 function Viewer({ project, index }: { project: Project; index: number }) {
   const [current, set] = useState(0),
@@ -31,12 +31,22 @@ function Viewer({ project, index }: { project: Project; index: number }) {
         height={1100}
         alt={slides[current].alt}
       />
+      <a
+        className="inline-flex my-3 underline"
+        href={slides[current].src}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open full size <ArrowUpRight />
+      </a>
       {slides.length > 1 && (
         <div className="flex justify-between items-center">
           <button aria-label="Previous slide" onClick={() => move(-1)}>
             <ArrowLeft />
           </button>
-          {current + 1} / {slides.length}
+          <span aria-live="polite">
+            {current + 1} / {slides.length}
+          </span>
           <button aria-label="Next slide" onClick={() => move(1)}>
             <ArrowRight />
           </button>
@@ -45,19 +55,47 @@ function Viewer({ project, index }: { project: Project; index: number }) {
     </div>
   );
 }
-export function Gallery() {
+export function Gallery({ items }: { items: Project[] }) {
+  const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, set] = useState(0);
-  const p = projects[index];
+  const p = items[index];
+  const rail = useRef<HTMLDivElement>(null);
+  const published = !!items[0]?.href;
+  function scroll(d: number) {
+    const el = rail.current;
+    if (el)
+      el.scrollBy({
+        left: d * el.clientWidth,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   return (
     <>
-      <div className="gallery">
-        {projects.map((item, i) => (
+      {published && (
+        <div className="rail-controls">
+          <small>Cover &amp; insights / Swipe to browse</small>
+          <button aria-label="Previous post" onClick={() => scroll(-1)}>
+            <ArrowLeft />
+          </button>
+          <button aria-label="Next post" onClick={() => scroll(1)}>
+            <ArrowRight />
+          </button>
+        </div>
+      )}
+      <div
+        ref={rail}
+        className={"gallery archive-grid" + (published ? " posts" : "")}
+      >
+        {items.map((item, i) => (
           <button
             key={item.title}
             onClick={() => {
               set(i);
               dialog.current?.showModal();
+              dialog.current?.scrollTo(0, 0);
             }}
           >
             {item.slides.length ? (
@@ -78,12 +116,13 @@ export function Gallery() {
               {item.title}
               <ArrowUpRight />
             </strong>
+            {item.href && <span>{item.angle}</span>}
           </button>
         ))}
       </div>
       <dialog
         ref={dialog}
-        aria-labelledby="title"
+        aria-labelledby={titleId}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
@@ -96,21 +135,17 @@ export function Gallery() {
           >
             <X />
           </button>
-          <h3 id="title">{p.title}</h3>
+          <h3 id={titleId}>{p.title}</h3>
+          {p.href && <p>{p.angle}</p>}
           <Viewer key={index} project={p} index={index} />
           <p>{p.description}</p>
           <b>{p.role}</b>
-          <p>{p.angle}</p>
+          {!p.href && <p>{p.angle}</p>}
           {p.href && (
             <a
               className="action"
               href={p.href}
-              onClick={() => {
-                const study =
-                  document.querySelector<HTMLDetailsElement>(".study");
-                if (study) study.open = true;
-                dialog.current?.close();
-              }}
+              onClick={() => dialog.current?.close()}
             >
               Full case study <ArrowUpRight />
             </a>

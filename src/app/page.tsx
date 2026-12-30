@@ -1,135 +1,79 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { copy } from "@/data/copy";
 import { aosNote, email, links, profiles, projects } from "@/data/projects";
-import { Framework, Header, Lab, EditingDesk } from "@/components/Interactive";
+import { Framework, Header, EditingDesk } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
+import { Growth } from "@/components/Growth";
 
 const heroCover = "/images/nvidia-cover.png";
 
-function Milestones() {
+function ResearchDesk() {
+  const cover = projects[0].slides[0];
   return (
-    <section
-      className="wrap stats"
-      aria-label="Trust My Stocks audience milestones"
-    >
-      <div className="folio">
-        <span>01 / Audience milestones</span>
-        <span>Trust My Stocks ↓</span>
-      </div>
-      <div className="numbers">
-        {[
-          ["190K", "TMS audience when I joined"],
-          ["250K", "Approximately 3–4 months later"],
-          ["333K", "Eventual account audience"],
-        ].map(([number, caption]) => (
-          <div key={number}>
-            <strong>{number}</strong>
-            {caption}
+    <section id="thinking" className="research">
+      <div className="wrap blockSection">
+        <div className="folio">
+          <span>03 / Research</span>
+          <span>Beyond Meat · BYND</span>
+        </div>
+        <div className="drafts">
+          <div>
+            <h2>
+              How I turn news<em>into something worth swiping.</em>
+            </h2>
+            <p>
+              A falling share price tells you which way a stock moved. I wanted
+              readers to feel what that drop meant for someone who owned it.
+            </p>
           </div>
-        ))}
-      </div>
-      <small>
-        Trust My Stocks · Historical, self-reported follower milestones
-        reflecting the team’s work.
-      </small>
-    </section>
-  );
-}
-function CaseStudy() {
-  return (
-    <section className="wrap blockSection" id="work">
-      <div className="split">
-        <div>
-          <div className="label">Featured work / 001</div>
-          <h2>Trust My Stocks.</h2>
-          <p>{copy.intro}</p>
-          <b>Head of Content · Finance Media · US-based media company</b>
-          <p>{copy.story}</p>
-        </div>
-        <div className="art feature">
-          {projects[0].slides[0] ? (
-            <Image
-              {...projects[0].slides[0]}
-              alt={projects[0].slides[0].alt}
-              width={800}
-              height={1000}
-            />
-          ) : (
-            <>
-              <svg aria-hidden="true" viewBox="0 0 380 240" width="90%">
-                <circle cx="190" cy="120" r="116" fill="var(--accent)" />
-                {Array.from({ length: 32 }, (_, j) => (
-                  <ellipse
-                    key={j}
-                    cx="190"
-                    cy="120"
-                    rx={183 - j * 1.7}
-                    ry={10 + j * 2.52}
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    fill="none"
-                  />
-                ))}
-                <circle
-                  cx="190"
-                  cy="120"
-                  r="60"
-                  fill="var(--paper)"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                />
-                <circle cx="190" cy="120" r="40" />
-                <circle cx="206" cy="102" r="10" fill="white" />
-              </svg>
-              <small>Editorial illustration · TMS</small>
-            </>
-          )}
-        </div>
-      </div>
-      <details className="study">
-        <summary className="action">
-          <span>Explore the full case study</span>
-          <ArrowUpRight />
-        </summary>
-        <div
-          id="case-study"
-          className="grid md:grid-cols-2 gap-x-16 gap-y-6 pt-12"
-        >
-          {[
-            [
-              "Editorial challenge",
-              "A price move is easy to report. Explaining it in a short reel is harder. A company can beat forecasts and still lose market value. The challenge is to explain what investors expected without presenting a possible cause as a certainty.",
-            ],
-            [
-              "Research & creative direction",
-              "My work covered content research, editorial strategy, scripting and creative direction for carousels and reels. I’d start with the development, compare it with expectations and look for the question a reader would ask next.",
-            ],
-            [
-              "From question to carousel",
-              "Take the illustrative earnings story in the Angle Lab. Open with the surprising stock move. Show what the company earned against the forecast, then explain how management sees the next quarter. Close with the uncertainty that remains.",
-            ],
-            [
-              "Published work",
-              "The first four gallery slots are reserved for published Trust My Stocks pieces. Until the originals are available, the topic labels and example questions only illustrate the editorial approach.",
-            ],
-            [
-              "Results & limitations",
-              "The account grew from about 190K followers to 250K in my first 3–4 months and eventually reached about 333K. These are self-reported, collaborative results. Meta subsequently took down the account, so the original Instagram page and historical analytics are unavailable.",
-            ],
-            [
-              "What I learned",
-              "Keep the tension in the opening line and the evidence close behind it. A hook earns attention. Showing exactly where the facts end and interpretation begins earns trust.",
-            ],
-          ].map(([heading, text]) => (
-            <div key={heading}>
-              <h3>{heading}</h3>
-              <p>{text}</p>
+          <div className="papers">
+            <div className="clipping">
+              <div className="paperline">
+                Markets <span>First draft / 01</span>
+              </div>
+              Beyond Meat shares <span className="strike">fall sharply</span>{" "}
+              after 2021
             </div>
-          ))}
-          <a href="#gallery">See selected work ↓</a>
+            <div className="pencil">
+              <small>02 / My question</small>
+              What would be left of <mark>$10,000</mark> invested in 2021?
+            </div>
+            <svg viewBox="0 0 220 135" aria-hidden="true">
+              <path
+                pathLength="1"
+                d="M203 6C215 79 89 100 102 48C113 6 171 105 10 119L38 95M10 119L44 129"
+              />
+            </svg>
+          </div>
         </div>
-      </details>
+        <div className="reveal">
+          <div>
+            <div className="label">03 / The published hook</div>
+            <h3>
+              If you had invested <mark>$10,000</mark> in Beyond Meat in 2021,
+              you’d have <i>just $41.</i>
+            </h3>
+            <p>
+              That was the value when the post went live. I put both numbers on
+              the cover so readers could see the loss in a single glance.
+            </p>
+            <a href="#gallery">
+              See the post results <ArrowRight size={18} />
+            </a>
+          </div>
+          <figure>
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              width={317}
+              height={391}
+              unoptimized
+            />
+            <figcaption>Trust My Stocks / Cover</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
   );
 }
@@ -138,7 +82,7 @@ function Contact() {
     <div className="dark">
       <section id="contact" className="wrap blockSection">
         <h2>
-          Good stories deserve<em>better storytelling.</em>
+          Let’s make something<em>swipe-worthy.</em>
         </h2>
         <p>{copy.contact}</p>
         {email ? (
@@ -203,34 +147,33 @@ export default function Home() {
           </div>
           <EditingDesk cover={heroCover} />
         </section>
-        <Milestones />
-        <CaseStudy />
-        <section className="sand" id="thinking">
-          <div className="wrap blockSection split">
-            <div>
-              <div className="label">A little creative experiment</div>
-              <h2>
-                Most stories aren’t boring.<em>Their angles are.</em>
-              </h2>
-              <p>{copy.thinking}</p>
-            </div>
-            <Lab />
-          </div>
-        </section>
+        <Growth />
+        <ResearchDesk />
         <section className="wrap blockSection" id="gallery">
-          <div className="label">Selected work</div>
+          <div className="label">04 / Published at Trust My Stocks</div>
           <h2>
-            Ideas are easy.<em>Making them interesting is the work.</em>
+            From market news<em>to the first swipe.</em>
           </h2>
-          <p>{copy.work}</p>
-          <Gallery />
+          <p>{copy.story}</p>
+          <Gallery items={projects.filter((item) => item.href)} />
         </section>
         <section className="wrap blockSection">
+          <div className="label">05 / Making the Beyond Meat carousel</div>
           <h2>
-            I don’t start with the format.<em>I start with the story.</em>
+            Between the headline<em>and the swipe.</em>
           </h2>
-          <p>{copy.method}</p>
+          <p>
+            Open each step to see how I turned a falling stock price into a
+            $10,000 question.
+          </p>
           <Framework />
+        </section>
+        <section className="wrap blockSection">
+          <div className="label">06 / Beyond finance</div>
+          <h2>
+            Different industries.<em>Same curiosity.</em>
+          </h2>
+          <Gallery items={projects.filter((item) => !item.href)} />
         </section>
         <section className="sand">
           <div className="wrap blockSection split">
@@ -257,7 +200,7 @@ export default function Home() {
             <em>GK</em>
           </div>
           <div>
-            <h2>A little about me.</h2>
+            <h2>The person behind the posts.</h2>
             <p>{copy.bio}</p>
             <details>
               <summary>Professional experience</summary>
