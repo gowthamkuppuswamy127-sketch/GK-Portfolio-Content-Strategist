@@ -1062,16 +1062,6 @@ h2 em {
   height: 42px;
   top: -20px;
 }
-.dark h2 {
-  font-size: clamp(38px, 7.5vw, 110px);
-}
-.dark section {
-  text-align: center;
-}
-.dark p,
-.dark summary {
-  margin: 25px auto;
-}
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 100%;
@@ -1818,5 +1808,96 @@ dialog article img {
 @media (prefers-reduced-motion: no-preference) {
   .reader[open] {
     animation: setPaper 0.28s ease-out;
+  }
+}
+.dark {
+  background: #000 radial-gradient(#ffffff16 0.85px, transparent 1px)
+    center/18px 18px;
+}
+#contact {
+  display: grid;
+  grid-template-columns: 1fr 46%;
+  align-items: center;
+  gap: 5%;
+}
+.invitation h2 {
+  font-size: clamp(52px, 6.8vw, 96px);
+}
+.contact-arrow {
+  width: 40%;
+  margin: 16px 0 0 43%;
+}
+.calling-card {
+  position: relative;
+  background: white;
+  color: var(--ink);
+  font-style: normal;
+  padding: clamp(20px, 2.6vw, 36px);
+  rotate: 3deg;
+  box-shadow: 0 12px 34px #0008;
+}
+.calling-card:before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 34%;
+  width: 32%;
+  height: 34px;
+  background: #d8d1c7d9;
+  rotate: -7deg;
+  clip-path: polygon(0 0, 100% 0, 98% 40%, 100% 100%, 0 100%, 2% 50%);
+}
+.calling-card small {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 12px monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.calling-card a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  font-weight: 700;
+}
+.calling-card svg {
+  flex: none;
+}
+.calling-card svg:last-child {
+  margin-left: auto;
+}
+.calling-card a:is(:hover, :focus-visible) {
+  color: #ac381c;
+}
+@media (max-width: 960px) {
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    max-width: 530px;
+    padding-block: 65px;
+  }
+  .invitation {
+    position: relative;
+  }
+  .contact-arrow {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    margin: 0;
+    width: 31%;
+    rotate: 70deg;
+  }
+  .calling-card {
+    rotate: 2deg;
+    padding: 24px 14px 16px;
+  }
+  .calling-card a {
+    font-size: clamp(13px, 3.6vw, 16px);
+    gap: 7px;
+  }
+  .calling-card small {
+    font-size: 10px;
   }
 }

@@ -1,4 +1,5 @@
 "use client";
+import { motion, useReducedMotion } from "motion/react";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { links } from "@/data/projects";
@@ -201,5 +202,25 @@ export function Framework() {
         </button>
       ))}
     </div>
+  );
+}
+
+export function ContactArrow() {
+  const reduced = useReducedMotion();
+  return (
+    <svg className="contact-arrow" viewBox="0 0 170 60" aria-hidden="true">
+      <motion.path
+        d="M3 18 Q64 80 85 23 C95 -11 40 13 80 37 Q110 52 162 17 L138 16 M162 17L151 40"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={false}
+        whileInView={reduced ? {} : { pathLength: [0, 1] }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 1.1, ease: "easeInOut" }}
+      />
+    </svg>
   );
 }

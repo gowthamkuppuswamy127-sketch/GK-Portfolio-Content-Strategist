@@ -8,7 +8,7 @@ import {
   profiles,
   projects,
 } from "@/data/projects";
-import { Header, EditingDesk } from "@/components/Interactive";
+import { Header, EditingDesk, ContactArrow } from "@/components/Interactive";
 import { Gallery } from "@/components/Gallery";
 import Image from "next/image";
 import { Growth } from "@/components/Growth";
@@ -88,15 +88,15 @@ function Contact() {
   return (
     <div className="dark">
       <section id="contact" className="wrap blockSection">
-        <h2>
-          Let’s make something<em>swipe-worthy.</em>
-        </h2>
-        <p>{copy.contact}</p>
-        <address className="flex flex-wrap gap-x-10 gap-y-2 not-italic">
-          <a
-            className="inline-flex min-h-12 items-center gap-3 font-bold"
-            href={"mailto:" + email}
-          >
+        <div className="invitation">
+          <h2>
+            Got a story?<em>Let’s talk.</em>
+          </h2>
+          <ContactArrow />
+        </div>
+        <address className="calling-card">
+          <small>Gowtham K. &nbsp; / &nbsp; Bengaluru</small>
+          <a href={"mailto:" + email}>
             <svg
               aria-hidden="true"
               width="24"
@@ -117,16 +117,14 @@ function Contact() {
               />
             </svg>
             <span className="wrap-anywhere">{email}</span>
+            <ArrowUpRight size={19} aria-hidden="true" />
           </a>
-          <a
-            className="inline-flex min-h-12 items-center gap-3 font-bold"
-            href={"tel:" + phone.replaceAll(" ", "")}
-          >
+          <a href={"tel:" + phone.replaceAll(" ", "")}>
             <Phone className="text-[var(--accent)]" aria-hidden="true" />
             {phone}
+            <ArrowUpRight size={19} aria-hidden="true" />
           </a>
           <a
-            className="inline-flex min-h-12 items-center gap-3 font-bold"
             href={"https://wa.me/" + phone.replace(/\D/g, "")}
             target="_blank"
             rel="noopener noreferrer"
@@ -143,14 +141,10 @@ function Contact() {
                 d="M8 6.2c-.5 0-1.9 1.2-1.9 3 0 2.8 4.8 8.5 9 8.5 1.8 0 3.2-1.2 3.2-2.9 0-.3-.2-.5-.5-.6l-2.6-1.3q-.5-.2-.8.2l-1.1 1.4q-.25.25-.65.05a9 9 0 0 1-3.7-3.3q-.2-.3.1-.6l.9-1.1q.25-.4.05-.8L9 6.6q-.1-.4-1-.4Z"
               />
             </svg>
-            Chat on WhatsApp
+            WhatsApp
+            <ArrowUpRight size={19} aria-hidden="true" />
           </a>
-          <a
-            className="inline-flex min-h-12 items-center gap-3 font-bold"
-            href={profiles.LinkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={profiles.LinkedIn} target="_blank" rel="noopener noreferrer">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
               <rect width="24" height="24" rx="2" fill="#0A66C2" />
               <circle cx="5.3" cy="5.3" r="2" fill="white" />
@@ -160,6 +154,7 @@ function Contact() {
               />
             </svg>
             LinkedIn
+            <ArrowUpRight size={19} aria-hidden="true" />
           </a>
         </address>
       </section>
