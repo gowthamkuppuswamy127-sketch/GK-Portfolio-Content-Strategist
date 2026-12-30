@@ -11,7 +11,8 @@ export const copy = {
     "Good content starts with understanding the audience, finding the strongest angle, and choosing the right way to tell the story.",
   sales:
     "My experience extends beyond publishing content. I've also worked in outreach and appointment setting, where understanding what makes people respond is just as important as getting their attention.",
-  bio: "I'm Gowtham, a Bengaluru-based content strategist with experience in finance media, creative research, and audience development.\n\nI enjoy breaking down complicated ideas, finding interesting perspectives, and turning them into stories people genuinely want to engage with.\n\nI'm especially interested in the intersection of business, markets, technology, and digital media.",
+  bio: "I’m Gowtham, a content strategist based in Bengaluru. I turn financial news into stories people can follow without a stock chart open.\n\nAt Trust My Stocks, I handled content strategy and production myself. I tracked news on X, used Grok and ChatGPT to help with research, wrote the copy, designed the slides in Canva and published on Instagram.",
+  availability: "I’m looking for a Content Strategist role and would also consider Content Marketing Executive positions. I’m open to remote, hybrid or on-site work, including full-time and freelance opportunities.",
   contact:
     "Building a media brand, growing an audience, or looking for someone who thinks differently about content?",
   angles: [

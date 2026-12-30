@@ -275,6 +275,7 @@ export default function Home() {
           <div>
             <h2>The person behind the posts.</h2>
             <p>{copy.bio}</p>
+            <p>{copy.availability}</p>
             <details>
               <summary>Professional experience</summary>
               <p>

@@ -62,9 +62,9 @@ export function Growth() {
           Building an audience.<em>One post at a time.</em>
         </h2>
         <p>
-          I joined Trust My Stocks at 274K followers. As Head of Content, I
-          helped our team grow the account to 320K. Here’s the journey in four
-          saved Instagram screenshots.
+          I joined Trust My Stocks at 274K followers. During my time as Head of
+          Content, the account grew to 320K. I ran the daily publishing schedule,
+          putting out <strong>5–10 posts a day, seven days a week.</strong>
         </p>
         <div ref={track} className="trail">
           <svg
